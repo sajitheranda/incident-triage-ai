@@ -7,7 +7,7 @@ unstructured tickets delay resolution and make shift handovers error-prone. In t
 ticket is first stripped of personal data. A **custom ML model** (TF-IDF + Logistic Regression, trained,
 evaluated, registered and deployed through Amazon SageMaker) then classifies the incident and recommends a
 resolver team with a confidence score. Low-confidence tickets are flagged for human review. A **managed
-foundation model** (Anthropic Claude Haiku on Amazon Bedrock, protected by Bedrock Guardrails) then writes a
+foundation model** (Amazon Nova Lite on Amazon Bedrock, protected by Bedrock Guardrails) then writes a
 structured incident summary, impact statement, priority, next steps and a shift handover note. The output is
 validated against a strict JSON schema and safety-checked before it reaches the agent or the ticketing system.
 The data source is a **synthetic incident dataset** (3,000 generated tickets with fabricated names, emails,

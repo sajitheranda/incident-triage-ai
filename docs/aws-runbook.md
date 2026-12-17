@@ -13,7 +13,7 @@ aws sts get-caller-identity   # confirms credentials work
 * **Learner Lab:** Start Lab → AWS Details → copy the CLI credentials into `~/.aws/credentials` (they
   expire after about 4 hours). `SAGEMAKER_ROLE_ARN` = `arn:aws:iam::<account>:role/LabRole`.
 * Create an S3 bucket in us-east-1 (e.g. `incident-triage-<random>`) and set `S3_BUCKET`.
-* Bedrock console → Model access → enable **Claude 3 Haiku** (or set `BEDROCK_MODEL_ID` to `amazon.nova-lite-v1:0`).
+* Bedrock console → Model access → Nova Lite works without a request; Claude models need the one-time Anthropic use-case form.
 * Normal accounts only: Billing → Budgets → create a $5 cost budget.
 
 ## 1. Guardrail

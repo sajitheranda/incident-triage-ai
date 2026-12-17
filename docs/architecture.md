@@ -30,7 +30,7 @@ flowchart LR
     IN["Incident text"]
     PII["1. PII masking"]
     ML["2. ML routing"]
-    FM["3. Bedrock Claude Haiku<br/>+ Bedrock Guardrails"]
+    FM["3. Bedrock Amazon Nova Lite<br/>+ Bedrock Guardrails"]
     VAL["4. JSON schema validation<br/>(1 repair retry)"]
     SAFE["5. Output safety check"]
     OUT["Agent / ticketing system"]

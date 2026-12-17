@@ -6,7 +6,7 @@ An IT service desk receives free-text incident tickets. This prototype:
 1. **routes** each ticket to a resolver team with a custom ML model, trained and gated in **SageMaker
    Pipelines**, approved in the **Model Registry**, deployed by a **separate CI/CD workflow** to an
    **IAM-authenticated serverless endpoint**;
-2. **summarises** it with a managed foundation model (**Claude 3 Haiku on Amazon Bedrock**), protected by
+2. **summarises** it with a managed foundation model (**Amazon Nova Lite on Amazon Bedrock**), protected by
    PII masking, **Bedrock Guardrails**, strict output validation, output safety checks and safe fallbacks.
 
 * Proposal: [docs/proposal.md](docs/proposal.md)

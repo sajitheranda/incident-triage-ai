@@ -1,0 +1,14 @@
+# Secrets and local config - NEVER commit
+.env
+*.pem
+.aws/
+
+# Generated artefacts
+artifacts/
+data/generated/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+.ipynb_checkpoints/

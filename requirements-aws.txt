@@ -1,0 +1,3 @@
+# Extra packages needed to define/run the SageMaker pipeline (SDK v2 API)
+-r requirements.txt
+sagemaker>=2.232,<3

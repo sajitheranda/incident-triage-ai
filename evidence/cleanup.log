@@ -1,0 +1,46 @@
+# Cleanup run 2026-12-18T23:26Z, region ap-southeast-2
+$ python infra/cleanup.py --all
+deleted: endpoint incident-triage-endpoint
+deleted: endpoint config incident-triage-v1-20261217-211814
+deleted: model incident-triage-v1-20261217-211814
+deleted: eventbridge targets incident-triage-deploy-on-approval
+deleted: eventbridge rule incident-triage-deploy-on-approval
+deleted: codepipeline incident-triage-deploy
+deleted: codebuild incident-triage-deploy
+deleted: sagemaker pipeline incident-triage-pipeline
+deleted: guardrail <GUARDRAIL_ID>
+deleted: model package v1
+deleted: model package group incident-triage-models
+deleted: s3://<BUCKET>/incident-triage/*
+Cleanup finished. Check Billing > Cost Explorer (tag project=incident-triage-ai) to confirm.
+
+# Extra cleanup: versioned S3 buckets, log groups, SageMaker Studio domain, IAM roles
+deleted: s3 bucket <BUCKET> (36 object versions/markers)
+deleted: s3 bucket sagemaker-ap-southeast-2-<ACCOUNT> (0 object versions/markers)
+deleted: log group /aws/codebuild/incident-triage-deploy
+deleted: log group /aws/sagemaker/Endpoints/incident-triage-endpoint
+deleted: log group /aws/sagemaker/ProcessingJobs
+deleted: studio user profile default-<id> and studio domain QuickSetupDomain-<id> (home storage deleted)
+deleted: IAM roles IncidentTriageServiceRole, Studio execution role, Canvas EMR role, 11 SageMaker ServiceCatalog roles; Studio execution policy
+disabled: SageMaker projects (Service Catalog) portfolio
+
+# Verification after cleanup (2026-12-18T23:29Z) - empty output means nothing left
+sagemaker endpoints:         
+endpoint configs:            
+models:                      
+sagemaker pipelines:         
+model package groups:        
+studio domains:              
+studio apps:                 
+notebook instances:          
+codepipeline:                
+codebuild:                   
+eventbridge rules (custom):  
+bedrock guardrails:          
+s3 buckets:                  
+log groups:                  
+efs:                         
+ec2 instances:               
+iam roles (project/studio):  
+
+# The IAM user's access key is deleted manually by the account owner in the console.

@@ -66,7 +66,7 @@ Screenshots (`*.png`) are console captures; account details are redacted.
 | PII protection | `pii` case in the end-to-end log (`pii_masked` counts, only placeholders sent), [tests/test_pii.py](tests/test_pii.py) · [guardrail PII filters](evidence/06c-guardrail-pii.png) |
 | Output safety / guardrails | `prompt_injection` case blocked by Bedrock Guardrails (end-to-end log), [fm-output-safety-block.log](evidence/fm-output-safety-block.log) · guardrail screenshots: [content filters](evidence/06-guardrail.png), [denied topic](evidence/06b-guardrail-denied-topic.png) |
 | Dependency failure handling | [fm-dependency-failure-fallback.log](evidence/fm-dependency-failure-fallback.log), [fm-failure-anthropic-not-enabled-circuit-breaker.log](evidence/fm-failure-anthropic-not-enabled-circuit-breaker.log) (real Bedrock errors → fallback + circuit breaker) |
-| Cleanup | [cleanup.log](evidence/cleanup.log) (added after resources are deleted) |
+| Cleanup | [cleanup.log](evidence/cleanup.log): all project resources deleted after evidence was captured, with a verification listing |
 | Demo video (≤ 5 min) | [Demo video (Google Drive, 4:49)](https://drive.google.com/file/d/1eJGICDAfPk_77NNDk-pwdDfl3cG6uLUv/view?usp=sharing): pipeline + gate failure, registry approval, CI/CD, authenticated inference (signed vs 403), PII masking, guardrail block, Bedrock outage fallback, rollback plan |
 
 ## Reused code and own contributions

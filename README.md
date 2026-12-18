@@ -72,8 +72,8 @@ Screenshots (`*.png`) are console captures; account details are redacted.
 ## Reused code and own contributions
 * **Reused / third-party:** open-source libraries only (scikit-learn, pandas, Pydantic, boto3, SageMaker
   Python SDK); pipeline structure follows the public SageMaker Pipelines documentation patterns.
-  _TODO: list any workshop code reused, or state that none was used._
+  No workshop code was reused. The workshop's concepts (pipeline with an evaluation gate, model registry
+  approval, separate deployment workflow, guardrails) informed the design only.
 * **Own work:** use-case design, synthetic data generator, evaluation gate and criteria, deployment
   automation with smoke test and auto-revert, CI/CD wiring, PII masking, output validation and safety
   layer, failure handling (timeouts, circuit breaker, fallbacks), tests and documentation.
-  _TODO: declare AI-assisted development tools, if used, as required by the university's policy._

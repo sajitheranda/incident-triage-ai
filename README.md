@@ -60,14 +60,14 @@ Screenshots (`*.png`) are console captures; account details are redacted.
 | Evaluation gate + failure test | Cloud: [pipeline-run-2-degraded-gate-fails.log](evidence/pipeline-run-2-degraded-gate-fails.log) (GateFailed, nothing registered) · Local: `make gate-demo`, [tests/test_gate.py](tests/test_gate.py) · [screenshot](evidence/02-pipeline-gate-failed.png) |
 | Model registry, versioning, approval | [registry-after-run-1.log](evidence/registry-after-run-1.log) (v1 PendingManualApproval), [approve-v1.log](evidence/approve-v1.log) (→ Approved) · screenshots: [v1 Approved + metrics](evidence/03-registry.png), [approval history](evidence/03b-registry-activity.png) |
 | Separate CI/CD deployment | [codepipeline-executions.log](evidence/codepipeline-executions.log) (trigger = EventBridge), [codebuild-deploy-v1.log](evidence/codebuild-deploy-v1.log) (smoke test, `serving model version 1`) · [screenshot](evidence/04-codepipeline.png) |
-| Authenticated inference | [authenticated-inference.log](evidence/authenticated-inference.log): signed request → `model_version: "1"`, unsigned → HTTP 403 · [endpoint screenshot](evidence/05-endpoint.png) (serverless, InService, model v1) · demo video |
+| Authenticated inference | [authenticated-inference.log](evidence/authenticated-inference.log): signed request → `model_version: "1"`, unsigned → HTTP 403 · [endpoint screenshot](evidence/05-endpoint.png) (serverless, InService, model v1) · [demo video](https://drive.google.com/file/d/1eJGICDAfPk_77NNDk-pwdDfl3cG6uLUv/view?usp=sharing) (2:32) |
 | Rollback strategy | [technical decision note](docs/technical-decision-note.md) (Rollback section) |
-| FM integration + validation | [end-to-end-endpoint-bedrock-guardrail.log](evidence/end-to-end-endpoint-bedrock-guardrail.log), [fm-output-validation-fallback.log](evidence/fm-output-validation-fallback.log) · demo video |
+| FM integration + validation | [end-to-end-endpoint-bedrock-guardrail.log](evidence/end-to-end-endpoint-bedrock-guardrail.log), [fm-output-validation-fallback.log](evidence/fm-output-validation-fallback.log) · [demo video](https://drive.google.com/file/d/1eJGICDAfPk_77NNDk-pwdDfl3cG6uLUv/view?usp=sharing) (2:32, 3:12) |
 | PII protection | `pii` case in the end-to-end log (`pii_masked` counts, only placeholders sent), [tests/test_pii.py](tests/test_pii.py) · [guardrail PII filters](evidence/06c-guardrail-pii.png) |
 | Output safety / guardrails | `prompt_injection` case blocked by Bedrock Guardrails (end-to-end log), [fm-output-safety-block.log](evidence/fm-output-safety-block.log) · guardrail screenshots: [content filters](evidence/06-guardrail.png), [denied topic](evidence/06b-guardrail-denied-topic.png) |
 | Dependency failure handling | [fm-dependency-failure-fallback.log](evidence/fm-dependency-failure-fallback.log), [fm-failure-anthropic-not-enabled-circuit-breaker.log](evidence/fm-failure-anthropic-not-enabled-circuit-breaker.log) (real Bedrock errors → fallback + circuit breaker) |
 | Cleanup | [cleanup.log](evidence/cleanup.log) (added after resources are deleted) |
-| Demo video (≤ 5 min) | _link to be added_ |
+| Demo video (≤ 5 min) | [Demo video (Google Drive, 4:49)](https://drive.google.com/file/d/1eJGICDAfPk_77NNDk-pwdDfl3cG6uLUv/view?usp=sharing): pipeline + gate failure, registry approval, CI/CD, authenticated inference (signed vs 403), PII masking, guardrail block, Bedrock outage fallback, rollback plan |
 
 ## Reused code and own contributions
 * **Reused / third-party:** open-source libraries only (scikit-learn, pandas, Pydantic, boto3, SageMaker

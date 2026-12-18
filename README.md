@@ -52,21 +52,21 @@ IDs or keys are committed. AWS access uses the caller's IAM credentials (Learner
 
 ## Evidence
 Cloud run: AWS `ap-southeast-2`, 18 December 2026. Logs are raw command output (account ID redacted).
-Screenshots (`*.png`) are console captures.
+Screenshots (`*.png`) are console captures; account details are redacted.
 
 | Rubric item | Evidence |
 |---|---|
-| Automated cloud ML pipeline | [pipeline-run-1-good.log](evidence/pipeline-run-1-good.log) (all 5 steps Succeeded), [cloud-evaluation-run-1.json](evidence/cloud-evaluation-run-1.json), screenshot `01-pipeline-success.png` |
-| Evaluation gate + failure test | Cloud: [pipeline-run-2-degraded-gate-fails.log](evidence/pipeline-run-2-degraded-gate-fails.log) (GateFailed, nothing registered) · Local: `make gate-demo`, [tests/test_gate.py](tests/test_gate.py) · screenshot `02-pipeline-gate-failed.png` |
-| Model registry, versioning, approval | [registry-after-run-1.log](evidence/registry-after-run-1.log) (v1 PendingManualApproval), [approve-v1.log](evidence/approve-v1.log) (→ Approved) · screenshot `03-registry.png` |
-| Separate CI/CD deployment | [codepipeline-executions.log](evidence/codepipeline-executions.log) (trigger = EventBridge), [codebuild-deploy-v1.log](evidence/codebuild-deploy-v1.log) (smoke test, `serving model version 1`) · screenshot `04-codepipeline.png` |
-| Authenticated inference | [authenticated-inference.log](evidence/authenticated-inference.log): signed request → `model_version: "1"`, unsigned → HTTP 403 · demo video |
+| Automated cloud ML pipeline | [pipeline-run-1-good.log](evidence/pipeline-run-1-good.log) (all 5 steps Succeeded), [cloud-evaluation-run-1.json](evidence/cloud-evaluation-run-1.json), [screenshot](evidence/01-pipeline-success.png) |
+| Evaluation gate + failure test | Cloud: [pipeline-run-2-degraded-gate-fails.log](evidence/pipeline-run-2-degraded-gate-fails.log) (GateFailed, nothing registered) · Local: `make gate-demo`, [tests/test_gate.py](tests/test_gate.py) · [screenshot](evidence/02-pipeline-gate-failed.png) |
+| Model registry, versioning, approval | [registry-after-run-1.log](evidence/registry-after-run-1.log) (v1 PendingManualApproval), [approve-v1.log](evidence/approve-v1.log) (→ Approved) · screenshots: [v1 Approved + metrics](evidence/03-registry.png), [approval history](evidence/03b-registry-activity.png) |
+| Separate CI/CD deployment | [codepipeline-executions.log](evidence/codepipeline-executions.log) (trigger = EventBridge), [codebuild-deploy-v1.log](evidence/codebuild-deploy-v1.log) (smoke test, `serving model version 1`) · [screenshot](evidence/04-codepipeline.png) |
+| Authenticated inference | [authenticated-inference.log](evidence/authenticated-inference.log): signed request → `model_version: "1"`, unsigned → HTTP 403 · [endpoint screenshot](evidence/05-endpoint.png) (serverless, InService, model v1) · demo video |
 | Rollback strategy | [technical decision note](docs/technical-decision-note.md) (Rollback section) |
 | FM integration + validation | [end-to-end-endpoint-bedrock-guardrail.log](evidence/end-to-end-endpoint-bedrock-guardrail.log), [fm-output-validation-fallback.log](evidence/fm-output-validation-fallback.log) · demo video |
-| PII protection | `pii` case in the end-to-end log (`pii_masked` counts, only placeholders sent), [tests/test_pii.py](tests/test_pii.py) |
-| Output safety / guardrails | `prompt_injection` case blocked by Bedrock Guardrails (end-to-end log), [fm-output-safety-block.log](evidence/fm-output-safety-block.log) |
+| PII protection | `pii` case in the end-to-end log (`pii_masked` counts, only placeholders sent), [tests/test_pii.py](tests/test_pii.py) · [guardrail PII filters](evidence/06c-guardrail-pii.png) |
+| Output safety / guardrails | `prompt_injection` case blocked by Bedrock Guardrails (end-to-end log), [fm-output-safety-block.log](evidence/fm-output-safety-block.log) · guardrail screenshots: [content filters](evidence/06-guardrail.png), [denied topic](evidence/06b-guardrail-denied-topic.png) |
 | Dependency failure handling | [fm-dependency-failure-fallback.log](evidence/fm-dependency-failure-fallback.log), [fm-failure-anthropic-not-enabled-circuit-breaker.log](evidence/fm-failure-anthropic-not-enabled-circuit-breaker.log) (real Bedrock errors → fallback + circuit breaker) |
-| Cleanup | [cleanup.log](evidence/cleanup.log) |
+| Cleanup | [cleanup.log](evidence/cleanup.log) (added after resources are deleted) |
 | Demo video (≤ 5 min) | _link to be added_ |
 
 ## Reused code and own contributions

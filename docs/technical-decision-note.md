@@ -32,7 +32,7 @@ post-deploy smoke test: the endpoint must return a valid prediction *and* report
 **Foundation model safety controls.** These are layered so that no single control is trusted alone.
 (1) *Input:* local regex masking of emails, phone numbers, Sri Lankan NIC numbers, employee IDs, card
 numbers (Luhn-checked), passwords, access keys and contextual names, done before any network call. Bedrock
-Guardrails then anonymizes PII again, blocks credentials and detects prompt attacks. (2) *Prompt:* the
+Guardrails then masks PII in model responses, blocks credentials and card numbers in both directions, and detects prompt attacks. (2) *Prompt:* the
 system prompt treats ticket text as untrusted data inside `<incident>` tags and forbids destructive advice.
 (3) *Output validation:* the response must be one JSON object matching a strict Pydantic schema (known
 team, priority P1–P4, length limits, no extra fields). An invalid response gets one repair attempt, then a

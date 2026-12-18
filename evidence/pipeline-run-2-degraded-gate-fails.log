@@ -1,0 +1,112 @@
+sagemaker.config INFO - Not applying SDK defaults from location: /etc/xdg/xdg-ubuntu/sagemaker/config.yaml
+sagemaker.config INFO - Not applying SDK defaults from location: /home/sajith-eranda/.config/sagemaker/config.yaml
+INFO:botocore.credentials:Found credentials in shared credentials file: ~/.aws/credentials
+WARNING:sagemaker.workflow.utilities:The input argument instance_type of function (sagemaker.image_uris.retrieve) is a pipeline variable (<class 'sagemaker.workflow.parameters.ParameterString'>), which is interpreted in pipeline execution time only. As the function needs to evaluate the argument value in SDK compile time, the default_value of this Parameter object will be used to override it. Please make sure the default_value is valid.
+INFO:sagemaker.image_uris:Defaulting to only available Python version: py3
+/home/sajith-eranda/miniconda3/envs/incident-triage/lib/python3.10/site-packages/sagemaker/workflow/pipeline_context.py:340: UserWarning: Running within a PipelineSession, there will be No Wait, No Logs, and No Job being started.
+  warnings.warn(
+INFO:botocore.credentials:Found credentials in shared credentials file: ~/.aws/credentials
+INFO:botocore.credentials:Found credentials in shared credentials file: ~/.aws/credentials
+INFO:botocore.credentials:Found credentials in shared credentials file: ~/.aws/credentials
+INFO:sagemaker.telemetry.telemetry_logging:SageMaker Python SDK will collect telemetry to help us better understand our user's needs, diagnose issues, and deliver additional features.
+To opt out of telemetry, please disable via TelemetryOptOut parameter in SDK defaults config. For more information, refer to https://sagemaker.readthedocs.io/en/stable/overview.html#configuring-and-using-defaults-with-the-sagemaker-python-sdk.
+WARNING:sagemaker.workflow.utilities:Popping out 'ProcessingJobName' from the pipeline definition by default since it will be overridden at pipeline execution time. Please utilize the PipelineDefinitionConfig to persist this field in the pipeline definition if desired.
+WARNING:sagemaker.workflow.utilities:Popping out 'ProcessingJobName' from the pipeline definition by default since it will be overridden at pipeline execution time. Please utilize the PipelineDefinitionConfig to persist this field in the pipeline definition if desired.
+WARNING:sagemaker.workflow.utilities:Popping out 'ProcessingJobName' from the pipeline definition by default since it will be overridden at pipeline execution time. Please utilize the PipelineDefinitionConfig to persist this field in the pipeline definition if desired.
+WARNING:sagemaker.workflow._utils:Popping out 'CertifyForMarketplace' from the pipeline definition since it will be overridden in pipeline execution time.
+WARNING:sagemaker.workflow.utilities:Popping out 'ModelPackageName' from the pipeline definition by default since it will be overridden at pipeline execution time. Please utilize the PipelineDefinitionConfig to persist this field in the pipeline definition if desired.
+WARNING:sagemaker.workflow.utilities:Popping out 'ProcessingJobName' from the pipeline definition by default since it will be overridden at pipeline execution time. Please utilize the PipelineDefinitionConfig to persist this field in the pipeline definition if desired.
+WARNING:sagemaker.workflow.utilities:Popping out 'ProcessingJobName' from the pipeline definition by default since it will be overridden at pipeline execution time. Please utilize the PipelineDefinitionConfig to persist this field in the pipeline definition if desired.
+WARNING:sagemaker.workflow.utilities:Popping out 'ProcessingJobName' from the pipeline definition by default since it will be overridden at pipeline execution time. Please utilize the PipelineDefinitionConfig to persist this field in the pipeline definition if desired.
+WARNING:sagemaker.workflow.utilities:Popping out 'ModelPackageName' from the pipeline definition by default since it will be overridden at pipeline execution time. Please utilize the PipelineDefinitionConfig to persist this field in the pipeline definition if desired.
+INFO:sagemaker.telemetry.telemetry_logging:SageMaker Python SDK will collect telemetry to help us better understand our user's needs, diagnose issues, and deliver additional features.
+To opt out of telemetry, please disable via TelemetryOptOut parameter in SDK defaults config. For more information, refer to https://sagemaker.readthedocs.io/en/stable/overview.html#configuring-and-using-defaults-with-the-sagemaker-python-sdk.
+Uploaded data/generated/incidents.csv -> s3://<BUCKET>/incident-triage/data/incidents.csv
+Pipeline 'incident-triage-pipeline' created/updated
+Started execution: arn:aws:sagemaker:ap-southeast-2:<ACCOUNT>:pipeline/incident-triage-pipeline/execution/25sqc4tc841j
+  GateFailed       Failed     Model rejected by evaluation gate. macro_f1 = 0.1389 min_class_recall = 0.0845
+  EvaluationGate   Succeeded  
+  Evaluate         Succeeded  
+  Train            Succeeded  
+  Preprocess       Succeeded  
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/sajith-eranda/degree/sem 3/advanced deep                               │
+│ learning/assignment/incident-triage-ai/pipeline/run_pipeline.py:57 in        │
+│ <module>                                                                     │
+│                                                                              │
+│   54                                                                         │
+│   55                                                                         │
+│   56 if __name__ == "__main__":                                              │
+│ ❱ 57 │   main()                                                              │
+│   58                                                                         │
+│                                                                              │
+│ /home/sajith-eranda/degree/sem 3/advanced deep                               │
+│ learning/assignment/incident-triage-ai/pipeline/run_pipeline.py:50 in main   │
+│                                                                              │
+│   47 │                                                                       │
+│   48 │   if args.wait:                                                       │
+│   49 │   │   try:                                                            │
+│ ❱ 50 │   │   │   execution.wait(delay=30, max_attempts=120)                  │
+│   51 │   │   finally:                                                        │
+│   52 │   │   │   for step in execution.list_steps():                         │
+│   53 │   │   │   │   print(f"  {step['StepName']:<16} {step['StepStatus']:<1 │
+│                                                                              │
+│ /home/sajith-eranda/miniconda3/envs/incident-triage/lib/python3.10/site-pack │
+│ ages/sagemaker/workflow/pipeline.py:1022 in wait                             │
+│                                                                              │
+│   1019 │   │   waiter = botocore.waiter.create_waiter_with_client(           │
+│   1020 │   │   │   waiter_id, model, self.sagemaker_session.sagemaker_client │
+│   1021 │   │   )                                                             │
+│ ❱ 1022 │   │   waiter.wait(PipelineExecutionArn=self.arn)                    │
+│   1023 │                                                                     │
+│   1024 │   def result(self, step_name: str):                                 │
+│   1025 │   │   """Retrieves the output of the provided step if it is a ``@st │
+│                                                                              │
+│ /home/sajith-eranda/miniconda3/envs/incident-triage/lib/python3.10/site-pack │
+│ ages/botocore/waiter.py:58 in wait                                           │
+│                                                                              │
+│    55 │   # Waiter.wait method. This is needed to attach a docstring to the  │
+│    56 │   # method.                                                          │
+│    57 │   def wait(self, **kwargs):                                          │
+│ ❱  58 │   │   Waiter.wait(self, **kwargs)                                    │
+│    59 │                                                                      │
+│    60 │   wait.__doc__ = WaiterDocstring(                                    │
+│    61 │   │   waiter_name=waiter_name,                                       │
+│                                                                              │
+│ /home/sajith-eranda/miniconda3/envs/incident-triage/lib/python3.10/site-pack │
+│ ages/botocore/context.py:123 in wrapper                                      │
+│                                                                              │
+│   120 │   │   │   with start_as_current_context():                           │
+│   121 │   │   │   │   if hook:                                               │
+│   122 │   │   │   │   │   hook()                                             │
+│ ❱ 123 │   │   │   │   return func(*args, **kwargs)                           │
+│   124 │   │                                                                  │
+│   125 │   │   return wrapper                                                 │
+│   126                                                                        │
+│                                                                              │
+│ /home/sajith-eranda/miniconda3/envs/incident-triage/lib/python3.10/site-pack │
+│ ages/botocore/waiter.py:378 in wait                                          │
+│                                                                              │
+│   375 │   │   │   │   return                                                 │
+│   376 │   │   │   if current_state == 'failure':                             │
+│   377 │   │   │   │   reason = f'Waiter encountered a terminal failure state │
+│ ❱ 378 │   │   │   │   raise WaiterError(                                     │
+│   379 │   │   │   │   │   name=self.name,                                    │
+│   380 │   │   │   │   │   reason=reason,                                     │
+│   381 │   │   │   │   │   last_response=response,                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+WaiterError: Waiter PipelineExecutionComplete failed: Waiter encountered a 
+terminal failure state: For expression "PipelineExecutionStatus" we matched 
+expected path: "Failed"
+exit=1
+
+### Step summary (degraded run)
+GateFailed	Failed	Model rejected by evaluation gate. macro_f1 = 0.1389 min_class_recall = 0.0845
+EvaluationGate	Succeeded	None
+Evaluate	Succeeded	None
+Train	Succeeded	None
+Preprocess	Succeeded	None
+
+### Registry after degraded run
+VERSION  STATUS                   CREATED
+1        Approved                 2026-12-18 02:46

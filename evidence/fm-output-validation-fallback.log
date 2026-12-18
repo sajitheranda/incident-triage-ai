@@ -1,0 +1,44 @@
+WARNING triage: FM output invalid (attempt 1): model output is not a single JSON object
+WARNING triage: FM output invalid (attempt 2): model output is not a single JSON object
+
+===== case: cli =====
+{
+  "status": "degraded",
+  "warnings": [
+    "FM output invalid: model output is not a single JSON object",
+    "FM output invalid: model output is not a single JSON object"
+  ],
+  "pii_masked": {},
+  "masked_text": "Replication lag on orders DB replica",
+  "ml": {
+    "model_version": "local",
+    "team": "DATABASE",
+    "confidence": 0.9591,
+    "needs_human_review": false,
+    "top3": [
+      {
+        "team": "DATABASE",
+        "p": 0.9591
+      },
+      {
+        "team": "NETWORK",
+        "p": 0.0139
+      },
+      {
+        "team": "INFRASTRUCTURE",
+        "p": 0.0099
+      }
+    ]
+  },
+  "fm": {
+    "summary": "Replication lag on orders DB replica",
+    "impact": "Unknown - automatic summary unavailable.",
+    "priority": "P3",
+    "recommended_team": "DATABASE",
+    "next_steps": [
+      "Service desk to review the ticket manually"
+    ],
+    "handover_note": "Automatic summary unavailable; original (masked) description attached."
+  },
+  "fm_source": "fallback_template"
+}

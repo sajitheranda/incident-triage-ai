@@ -12,8 +12,16 @@ aws sts get-caller-identity   # confirms credentials work
 ```
 * **Learner Lab:** Start Lab → AWS Details → copy the CLI credentials into `~/.aws/credentials` (they
   expire after about 4 hours). `SAGEMAKER_ROLE_ARN` = `arn:aws:iam::<account>:role/LabRole`.
-* Create an S3 bucket in us-east-1 (e.g. `incident-triage-<random>`) and set `S3_BUCKET`.
-* Bedrock console → Model access → Nova Lite works without a request; Claude models need the one-time Anthropic use-case form.
+* **Region used for the submitted run: `ap-southeast-2`.** The AWS Organization this account belongs to
+  restricts most services to that region with a service control policy. Any region with SageMaker and
+  Bedrock works on an unrestricted account.
+* Create a private S3 bucket (e.g. `incident-triage-msc-<random>`), **enable versioning** (the CodePipeline
+  S3 source needs it) and set `S3_BUCKET`.
+* Normal accounts: `python infra/create_service_role.py` → set `SAGEMAKER_ROLE_ARN`.
+* Bedrock: Amazon Nova Lite works without a request; Claude models need the one-time Anthropic use-case form.
+* New accounts have a quota of 0 for CPU **training** jobs, so by default the pipeline runs `train.py` inside a
+  Processing job (`ml.t3.medium`). With training quota available, `run_pipeline.py --training-job` uses a
+  SageMaker Training job instead.
 * Normal accounts only: Billing → Budgets → create a $5 cost budget.
 
 ## 1. Guardrail

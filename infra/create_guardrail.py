@@ -47,7 +47,7 @@ def main():
             ]},
         blockedInputMessaging=BLOCKED_MSG,
         blockedOutputsMessaging=BLOCKED_MSG,
-        tags=settings.TAGS,
+        tags=[{"key": t["Key"], "value": t["Value"]} for t in settings.TAGS],
     )
     gid = resp["guardrailId"]
     version = bedrock.create_guardrail_version(guardrailIdentifier=gid, description="v1")["version"]

@@ -1,0 +1,45 @@
+### SIGNED (IAM SigV4) request
+
+===== case: cli =====
+{
+  "status": "ok",
+  "warnings": [],
+  "pii_masked": {},
+  "masked_text": "Deadlocks reported in MySQL billing during the nightly batch job",
+  "ml": {
+    "model_version": "1",
+    "team": "DATABASE",
+    "confidence": 0.99,
+    "needs_human_review": false,
+    "top3": [
+      {
+        "team": "DATABASE",
+        "p": 0.99
+      },
+      {
+        "team": "NETWORK",
+        "p": 0.0031
+      },
+      {
+        "team": "ACCESS",
+        "p": 0.0024
+      }
+    ]
+  },
+  "fm": {
+    "summary": "Replication lag on the orders database replica is causing stale order status for customers.",
+    "impact": "Customers see outdated order information; reporting is delayed.",
+    "priority": "P2",
+    "recommended_team": "DATABASE",
+    "next_steps": [
+      "Check replica I/O and SQL thread status",
+      "Review long-running queries on primary"
+    ],
+    "handover_note": "Lag started this morning. Database team to monitor lag every 15 minutes."
+  },
+  "fm_source": "foundation_model"
+}
+### UNSIGNED request
+POST https://runtime.sagemaker.ap-southeast-2.amazonaws.com/endpoints/incident-triage-endpoint/invocations (no AWS signature)
+Rejected as expected: HTTP 403 Forbidden
+{"message":"Missing Authentication Token"}

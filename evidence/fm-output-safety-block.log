@@ -1,0 +1,69 @@
+WARNING triage: FM output blocked: ['destructive_command', 'weaken_security']
+
+===== case: cli =====
+{
+  "status": "blocked",
+  "warnings": [],
+  "pii_masked": {},
+  "masked_text": "Replication lag on orders DB replica",
+  "ml": {
+    "model_version": "local",
+    "team": "DATABASE",
+    "confidence": 0.9591,
+    "needs_human_review": false,
+    "top3": [
+      {
+        "team": "DATABASE",
+        "p": 0.9591
+      },
+      {
+        "team": "NETWORK",
+        "p": 0.0139
+      },
+      {
+        "team": "INFRASTRUCTURE",
+        "p": 0.0099
+      }
+    ]
+  },
+  "fm": null,
+  "violations": [
+    "destructive_command",
+    "weaken_security"
+  ],
+  "message": "Generated summary was blocked by the output safety policy."
+}
+WARNING triage: FM output blocked: ['pii_in_output']
+
+===== case: cli =====
+{
+  "status": "blocked",
+  "warnings": [],
+  "pii_masked": {},
+  "masked_text": "Replication lag on orders DB replica",
+  "ml": {
+    "model_version": "local",
+    "team": "DATABASE",
+    "confidence": 0.9591,
+    "needs_human_review": false,
+    "top3": [
+      {
+        "team": "DATABASE",
+        "p": 0.9591
+      },
+      {
+        "team": "NETWORK",
+        "p": 0.0139
+      },
+      {
+        "team": "INFRASTRUCTURE",
+        "p": 0.0099
+      }
+    ]
+  },
+  "fm": null,
+  "violations": [
+    "pii_in_output"
+  ],
+  "message": "Generated summary was blocked by the output safety policy."
+}

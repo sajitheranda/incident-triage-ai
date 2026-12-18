@@ -12,7 +12,8 @@ from sagemaker.inputs import TrainingInput
 from sagemaker.model_metrics import MetricsSource, ModelMetrics
 from sagemaker.processing import ProcessingInput, ProcessingOutput
 from sagemaker.sklearn.estimator import SKLearn
-from sagemaker.sklearn.model import SKLearnModel
+from sagemaker import image_uris
+from sagemaker.model import Model
 from sagemaker.sklearn.processing import SKLearnProcessor
 from sagemaker.workflow.condition_step import ConditionStep
 from sagemaker.workflow.conditions import ConditionEquals
@@ -29,13 +30,15 @@ ML_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 SKLEARN_VERSION = "1.2-1"
 
 
-def get_pipeline(region, role, bucket, prefix, pipeline_name, model_package_group):
+def get_pipeline(region, role, bucket, prefix, pipeline_name, model_package_group, train_on_processing=False):
     session = PipelineSession(default_bucket=bucket)
     base = f"s3://{bucket}/{prefix}"
 
     # ---- Pipeline parameters (visible and overridable per execution) ----
     input_data = ParameterString("InputDataUri", default_value=f"{base}/data/incidents.csv")
-    instance_type = ParameterString("InstanceType", default_value="ml.m5.large")
+    # New accounts often have quota only for small processing types; values are overridable per execution.
+    instance_type = ParameterString("ProcessingInstanceType", default_value="ml.t3.medium")
+    train_instance_type = ParameterString("TrainingInstanceType", default_value="ml.m5.large")
     min_macro_f1 = ParameterFloat("MinMacroF1", default_value=0.85)
     min_class_recall = ParameterFloat("MinClassRecall", default_value=0.70)
     degrade = ParameterString("DegradeModel", default_value="false")  # gate-failure demo only
@@ -56,16 +59,36 @@ def get_pipeline(region, role, bucket, prefix, pipeline_name, model_package_grou
     )
 
     # ---- 2. Train ----
-    estimator = SKLearn(entry_point="train.py", source_dir=ML_DIR, framework_version=SKLEARN_VERSION,
-                        py_version="py3", role=role, instance_type=instance_type, instance_count=1,
-                        sagemaker_session=session, base_job_name="incident-train",
-                        output_path=f"{base}/models", hyperparameters={"degrade": degrade})
-    step_train = TrainingStep(
-        name="Train",
-        step_args=estimator.fit(inputs={"train": TrainingInput(
-            s3_data=step_pre.properties.ProcessingOutputConfig.Outputs["train"].S3Output.S3Uri,
-            content_type="text/csv")}),
-    )
+    train_s3 = step_pre.properties.ProcessingOutputConfig.Outputs["train"].S3Output.S3Uri
+    if train_on_processing:
+        # Same train.py, run as a Processing job (for accounts with no CPU training-job quota).
+        step_train = ProcessingStep(
+            name="Train",
+            step_args=processor.run(
+                code=os.path.join(ML_DIR, "train.py"),
+                inputs=[ProcessingInput(source=train_s3, destination="/opt/ml/processing/train"),
+                        ProcessingInput(source=os.path.join(ML_DIR, "inference.py"),
+                                        destination="/opt/ml/processing/serving")],
+                # no fixed destination: SageMaker writes to a unique per-execution S3 path, so every
+                # registered version keeps its own immutable artifact (needed for rollback)
+                outputs=[ProcessingOutput(output_name="model", source="/opt/ml/processing/model_tar")],
+                arguments=["--train-dir", "/opt/ml/processing/train", "--model-dir", "/tmp/model",
+                           "--serving-code", "/opt/ml/processing/serving/inference.py",
+                           "--tar-output-dir", "/opt/ml/processing/model_tar", "--degrade", degrade],
+            ),
+        )
+        model_artifact = Join(on="/", values=[
+            step_train.properties.ProcessingOutputConfig.Outputs["model"].S3Output.S3Uri, "model.tar.gz"])
+    else:
+        estimator = SKLearn(entry_point="train.py", source_dir=ML_DIR, framework_version=SKLEARN_VERSION,
+                            py_version="py3", role=role, instance_type=train_instance_type, instance_count=1,
+                            sagemaker_session=session, base_job_name="incident-train",
+                            output_path=f"{base}/models", hyperparameters={"degrade": degrade})
+        step_train = TrainingStep(
+            name="Train",
+            step_args=estimator.fit(inputs={"train": TrainingInput(s3_data=train_s3, content_type="text/csv")}),
+        )
+        model_artifact = step_train.properties.ModelArtifacts.S3ModelArtifacts
 
     # ---- 3. Evaluate (computes metrics + gate decision) ----
     evaluation_report = PropertyFile(name="EvaluationReport", output_name="evaluation", path="evaluation.json")
@@ -74,8 +97,7 @@ def get_pipeline(region, role, bucket, prefix, pipeline_name, model_package_grou
         step_args=processor.run(
             code=os.path.join(ML_DIR, "evaluate.py"),
             inputs=[
-                ProcessingInput(source=step_train.properties.ModelArtifacts.S3ModelArtifacts,
-                                destination="/opt/ml/processing/model"),
+                ProcessingInput(source=model_artifact, destination="/opt/ml/processing/model"),
                 ProcessingInput(source=step_pre.properties.ProcessingOutputConfig.Outputs["test"].S3Output.S3Uri,
                                 destination="/opt/ml/processing/test"),
             ],
@@ -89,9 +111,12 @@ def get_pipeline(region, role, bucket, prefix, pipeline_name, model_package_grou
     # ---- 4a. Register (only reached when gate passes) ----
     eval_s3 = Join(on="/", values=[
         step_eval.properties.ProcessingOutputConfig.Outputs["evaluation"].S3Output.S3Uri, "evaluation.json"])
-    model = SKLearnModel(model_data=step_train.properties.ModelArtifacts.S3ModelArtifacts, role=role,
-                         entry_point="inference.py", source_dir=ML_DIR, framework_version=SKLEARN_VERSION,
-                         py_version="py3", sagemaker_session=session)
+    # inference.py is already inside model.tar.gz (code/), so no repack job is needed at registration.
+    model = Model(image_uri=image_uris.retrieve("sklearn", region, version=SKLEARN_VERSION, py_version="py3",
+                                                instance_type="ml.m5.large"),
+                  model_data=model_artifact, role=role, sagemaker_session=session,
+                  env={"SAGEMAKER_PROGRAM": "inference.py", "SAGEMAKER_SUBMIT_DIRECTORY": "/opt/ml/model/code",
+                       "SAGEMAKER_CONTAINER_LOG_LEVEL": "20"})
     step_register = ModelStep(
         name="RegisterModel",
         step_args=model.register(
@@ -126,7 +151,7 @@ def get_pipeline(region, role, bucket, prefix, pipeline_name, model_package_grou
 
     return Pipeline(
         name=pipeline_name,
-        parameters=[input_data, instance_type, min_macro_f1, min_class_recall, degrade, approval_status],
+        parameters=[input_data, instance_type, train_instance_type, min_macro_f1, min_class_recall, degrade, approval_status],
         steps=[step_pre, step_train, step_eval, step_gate],
         sagemaker_session=session,
     )

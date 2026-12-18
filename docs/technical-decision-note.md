@@ -9,7 +9,10 @@ Deployment is a **separate workflow** from training. When a version becomes `App
 starts CodePipeline, which runs CodeBuild (`deploy/deploy.py`). CI/CD therefore runs entirely inside AWS,
 with no repository credentials or long-lived keys. A serverless endpoint was chosen over a real-time
 endpoint to keep the cost near zero. The trade-off is cold-start latency, which is acceptable for ticket
-triage.
+triage. Because the new account had no CPU training-job quota, the Train step runs the same `train.py` as a
+Processing job (`ml.t3.medium`). The serving code is packed into `model.tar.gz`, so registration needs no
+repack job. Amazon Nova Lite was chosen as the FM because it is low-cost and needs no extra model-access
+approval.
 
 **Registration and release criteria.** The Evaluate step scores the model on a held-out, stratified test
 split. The model is registered only if all of these hold:

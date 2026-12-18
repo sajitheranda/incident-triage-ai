@@ -1,0 +1,136 @@
+[Container] 2026/12/17 21:17:41.160051 Running on CodeBuild On-demand
+
+[Container] 2026/12/17 21:17:41.160062 Waiting for agent ping
+
+[Container] 2026/12/17 21:17:41.293881 Waiting for DOWNLOAD_SOURCE
+
+[Container] 2026/12/17 21:17:42.664436 Phase is DOWNLOAD_SOURCE
+
+[Container] 2026/12/17 21:17:42.665413 CODEBUILD_SRC_DIR=/codebuild/output/src3018739563/src
+
+[Container] 2026/12/17 21:17:42.665814 YAML location is /codebuild/output/src3018739563/src/deploy/buildspec.yml
+
+[Container] 2026/12/17 21:17:42.667042 Setting HTTP client timeout to higher timeout for S3 source
+
+[Container] 2026/12/17 21:17:42.667136 Processing environment variables
+
+[Container] 2026/12/17 21:17:42.858368 Selecting 'python' runtime version '3.11' based on manual selections...
+
+[Container] 2026/12/17 21:17:42.858847 Running command echo "Installing Python version 3.11 ..."
+
+Installing Python version 3.11 ...
+
+
+
+[Container] 2026/12/17 21:17:42.862282 Running command pyenv global $PYTHON_311_VERSION
+
+
+
+[Container] 2026/12/17 21:17:43.894117 Moving to directory /codebuild/output/src3018739563/src
+
+[Container] 2026/12/17 21:17:43.894138 Cache is not defined in the buildspec
+
+[Container] 2026/12/17 21:17:43.926541 Skip cache due to: no paths specified to be cached
+
+[Container] 2026/12/17 21:17:43.928229 Registering with agent
+
+[Container] 2026/12/17 21:17:43.957197 Phases found in YAML: 3
+
+[Container] 2026/12/17 21:17:43.957211  POST_BUILD: 1 commands
+
+[Container] 2026/12/17 21:17:43.957215  INSTALL: 1 commands
+
+[Container] 2026/12/17 21:17:43.957218  BUILD: 2 commands
+
+[Container] 2026/12/17 21:17:43.957426 Phase complete: DOWNLOAD_SOURCE State: SUCCEEDED
+
+[Container] 2026/12/17 21:17:43.957433 Phase context status code:  Message: 
+
+[Container] 2026/12/17 21:17:44.043056 Entering phase INSTALL
+
+[Container] 2026/12/17 21:17:44.072512 Running command pip install --quiet "boto3>=1.34"
+
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+
+[notice] To update, run: pip install --upgrade pip
+
+
+
+[Container] 2026/12/17 21:18:02.969204 Phase complete: INSTALL State: SUCCEEDED
+
+[Container] 2026/12/17 21:18:02.969231 Phase context status code:  Message: 
+
+[Container] 2026/12/17 21:18:02.999167 Entering phase PRE_BUILD
+
+[Container] 2026/12/17 21:18:03.000343 Phase complete: PRE_BUILD State: SUCCEEDED
+
+[Container] 2026/12/17 21:18:03.000352 Phase context status code:  Message: 
+
+[Container] 2026/12/17 21:18:03.029163 Entering phase BUILD
+
+[Container] 2026/12/17 21:18:03.029833 Running command echo "Deploying latest Approved model from group $MODEL_PACKAGE_GROUP"
+
+Deploying latest Approved model from group incident-triage-models
+
+
+
+[Container] 2026/12/17 21:18:03.032386 Running command python deploy/deploy.py
+
+Deploying Approved model version 1: arn:aws:sagemaker:ap-southeast-2:<ACCOUNT>:model-package/incident-triage-models/1
+
+Creating endpoint incident-triage-endpoint with incident-triage-v1-20261217-211814
+
+Smoke test response: {"model_version": "1", "predictions": [{"team": "DATABASE", "confidence": 0.9852, "needs_human_review": false, "top3": [{"team": "DATABASE", "p": 0.9852}, {"team": "NETWORK", "p": 0.0056}, {"team": "INFRASTRUCTURE", "p": 0.0032}]}]}
+
+SUCCESS: endpoint 'incident-triage-endpoint' is serving model version 1
+
+
+
+[Container] 2026/12/17 21:20:57.789777 Phase complete: BUILD State: SUCCEEDED
+
+[Container] 2026/12/17 21:20:57.789794 Phase context status code:  Message: 
+
+[Container] 2026/12/17 21:20:57.830043 Entering phase POST_BUILD
+
+[Container] 2026/12/17 21:20:57.830820 Running command aws sagemaker describe-endpoint --endpoint-name "$ENDPOINT_NAME" --query "{Status:EndpointStatus,Config:EndpointConfigName}"
+
+{
+
+    "Status": "InService",
+
+    "Config": "incident-triage-v1-20261217-211814"
+
+}
+
+
+
+[Container] 2026/12/17 21:21:11.342042 Phase complete: POST_BUILD State: SUCCEEDED
+
+[Container] 2026/12/17 21:21:11.342067 Phase context status code:  Message: 
+
+[Container] 2026/12/17 21:21:11.379571 Set report auto-discover timeout to 5 seconds
+
+[Container] 2026/12/17 21:21:11.379619 Expanding base directory path:  .
+
+[Container] 2026/12/17 21:21:11.380402 Assembling file list
+
+[Container] 2026/12/17 21:21:11.380411 Expanding .
+
+[Container] 2026/12/17 21:21:11.381423 Expanding file paths for base directory .
+
+[Container] 2026/12/17 21:21:11.381430 Assembling file list
+
+[Container] 2026/12/17 21:21:11.381432 Expanding **/*
+
+[Container] 2026/12/17 21:21:11.382487 No matching auto-discover report paths found
+
+[Container] 2026/12/17 21:21:11.382496 Report auto-discover file discovery took 0.002926 seconds
+
+[Container] 2026/12/17 21:21:11.382538 Phase complete: UPLOAD_ARTIFACTS State: SUCCEEDED
+
+[Container] 2026/12/17 21:21:11.382543 Phase context status code:  Message: 
+

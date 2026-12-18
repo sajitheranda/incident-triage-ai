@@ -21,6 +21,9 @@ def main():
     parser.add_argument("--degrade", action="store_true", help="train a bad model to show the gate failing")
     parser.add_argument("--min-macro-f1", type=float)
     parser.add_argument("--wait", action="store_true")
+    parser.add_argument("--training-job", action="store_true",
+                        help="train with a SageMaker Training job (needs CPU training quota); "
+                             "default trains inside a Processing job")
     args = parser.parse_args()
 
     settings.require("SAGEMAKER_ROLE_ARN", "S3_BUCKET")
@@ -29,7 +32,8 @@ def main():
     print(f"Uploaded {args.data} -> s3://{settings.S3_BUCKET}/{data_key}")
 
     pipeline = get_pipeline(settings.AWS_REGION, settings.SAGEMAKER_ROLE_ARN, settings.S3_BUCKET,
-                            settings.S3_PREFIX, settings.PIPELINE_NAME, settings.MODEL_PACKAGE_GROUP)
+                            settings.S3_PREFIX, settings.PIPELINE_NAME, settings.MODEL_PACKAGE_GROUP,
+                            train_on_processing=not args.training_job)
     pipeline.upsert(role_arn=settings.SAGEMAKER_ROLE_ARN, tags=settings.TAGS)
     print(f"Pipeline '{settings.PIPELINE_NAME}' created/updated")
 

@@ -1,0 +1,35 @@
+{
+  "metrics": {
+    "accuracy": 0.9152,
+    "macro_f1": 0.9149,
+    "min_class_recall": 0.8451,
+    "per_class_recall": {
+      "ACCESS": 0.9565,
+      "APPLICATION": 0.9333,
+      "DATABASE": 0.9333,
+      "INFRASTRUCTURE": 0.9024,
+      "NETWORK": 0.8451,
+      "SECURITY": 0.9211
+    },
+    "baseline_macro_f1": 0.0516,
+    "n_test": 448
+  },
+  "gate": {
+    "passed": true,
+    "passed_int": 1,
+    "reasons": [],
+    "criteria": {
+      "min_macro_f1": 0.85,
+      "min_class_recall": 0.7,
+      "min_gain_over_baseline": 0.2
+    }
+  },
+  "multiclass_classification_metrics": {
+    "accuracy": {
+      "value": 0.9152
+    },
+    "macro_f1": {
+      "value": 0.9149
+    }
+  }
+}

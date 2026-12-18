@@ -1,0 +1,5 @@
+Uploaded deploy source -> s3://<BUCKET>/incident-triage/cicd/deploy-source.zip
+Created CodeBuild project incident-triage-deploy
+Created CodePipeline incident-triage-deploy
+EventBridge rule incident-triage-deploy-on-approval -> CodePipeline incident-triage-deploy
+CI/CD ready. Approve a model version to trigger a deployment.

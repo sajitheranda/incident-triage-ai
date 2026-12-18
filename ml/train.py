@@ -9,6 +9,8 @@ demonstrate that the evaluation gate rejects a bad model.
 import argparse
 import json
 import os
+import shutil
+import tarfile
 
 import joblib
 import numpy as np
@@ -38,6 +40,11 @@ def main():
     parser.add_argument("--max-features", type=int, default=20000)
     parser.add_argument("--degrade", default="false")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--serving-code", default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                               "inference.py"),
+                        help="inference.py to bundle as code/ inside the model (no repack step needed)")
+    parser.add_argument("--tar-output-dir", default=None,
+                        help="also write model.tar.gz here (used when training runs as a Processing job)")
     args = parser.parse_args()
 
     df = pd.read_csv(os.path.join(args.train_dir, "train.csv"))
@@ -54,7 +61,18 @@ def main():
     with open(os.path.join(args.model_dir, "model_info.json"), "w") as f:
         json.dump({"labels": sorted(set(y)), "c": args.c, "max_features": args.max_features,
                    "degraded": str2bool(args.degrade)}, f)
+    if os.path.exists(args.serving_code):
+        os.makedirs(os.path.join(args.model_dir, "code"), exist_ok=True)
+        shutil.copy(args.serving_code, os.path.join(args.model_dir, "code", "inference.py"))
     print(f"Saved model to {args.model_dir}")
+
+    if args.tar_output_dir:
+        os.makedirs(args.tar_output_dir, exist_ok=True)
+        tar_path = os.path.join(args.tar_output_dir, "model.tar.gz")
+        with tarfile.open(tar_path, "w:gz") as tar:
+            for name in os.listdir(args.model_dir):
+                tar.add(os.path.join(args.model_dir, name), arcname=name)
+        print(f"Packaged {tar_path}")
 
 
 if __name__ == "__main__":

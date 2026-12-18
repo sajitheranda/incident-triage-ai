@@ -1,0 +1,42 @@
+WARNING triage: FM unavailable: ValidationException: An error occurred (ValidationException) when calling the Converse operation: The provided model identifier is invalid.
+
+===== case: cli =====
+{
+  "status": "degraded",
+  "warnings": [
+    "FM unavailable: ValidationException: An error occurred (ValidationException) when calling the Converse operation: The provided model identifier is invalid."
+  ],
+  "pii_masked": {},
+  "masked_text": "VPN connection drops every few minutes for users in Kandy",
+  "ml": {
+    "model_version": "local",
+    "team": "NETWORK",
+    "confidence": 0.9832,
+    "needs_human_review": false,
+    "top3": [
+      {
+        "team": "NETWORK",
+        "p": 0.9832
+      },
+      {
+        "team": "APPLICATION",
+        "p": 0.0056
+      },
+      {
+        "team": "ACCESS",
+        "p": 0.004
+      }
+    ]
+  },
+  "fm": {
+    "summary": "VPN connection drops every few minutes for users in Kandy",
+    "impact": "Unknown - automatic summary unavailable.",
+    "priority": "P3",
+    "recommended_team": "NETWORK",
+    "next_steps": [
+      "Service desk to review the ticket manually"
+    ],
+    "handover_note": "Automatic summary unavailable; original (masked) description attached."
+  },
+  "fm_source": "fallback_template"
+}
